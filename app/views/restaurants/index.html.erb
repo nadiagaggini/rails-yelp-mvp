@@ -1,0 +1,11 @@
+<div class="container mt-4">
+  <h1 class="mb-3">Restaurants</h1>
+
+  <%= link_to "Add a restaurant", new_restaurant_path, class: "btn btn-primary mb-3" %>
+
+  <div class="list-group">
+    <% @restaurants.each do |restaurant| %>
+      <%= link_to restaurant.name, restaurant_path(restaurant), class: "list-group-item list-group-item-action" %>
+    <% end %>
+  </div>
+</div>

@@ -1,0 +1,26 @@
+<div class="container mt-4">
+  <h1 class="mb-2"><%= @restaurant.name %></h1>
+
+  <p class="mb-1"><strong>Address:</strong> <%= @restaurant.address %></p>
+  <p class="mb-1"><strong>Phone:</strong> <%= @restaurant.phone_number %></p>
+  <p class="mb-3"><strong>Category:</strong> <%= @restaurant.category %></p>
+
+  <%= link_to "Add a review", new_restaurant_review_path(@restaurant), class: "btn btn-primary mb-4" %>
+
+  <h2 class="h4">Reviews</h2>
+
+  <% if @restaurant.reviews.any? %>
+    <ul class="list-group">
+      <% @restaurant.reviews.each do |review| %>
+        <li class="list-group-item">
+          <div><strong>Rating:</strong> <%= review.rating %>/5</div>
+          <div><%= review.content %></div>
+        </li>
+      <% end %>
+    </ul>
+  <% else %>
+    <p class="text-muted">No reviews yet.</p>
+  <% end %>
+
+  <%= link_to "Back", restaurants_path, class: "btn btn-outline-secondary mt-3" %>
+</div>
